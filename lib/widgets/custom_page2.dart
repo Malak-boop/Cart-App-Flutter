@@ -43,5 +43,6 @@ class CustomPage2 extends StatelessWidget {
         ),
       ),
     );
+
   }
 }

@@ -17,7 +17,7 @@ class CustomCard extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(productItem.icon, size: 30, color: Color(0xf67598AFF)),
+          Icon(productItem.icon, size: 30, color: Colors.deepPurpleAccent[200]),
           SizedBox(height: 20),
           Text(productItem.name, style: TextStyle(fontWeight: FontWeight.bold)),
           // SizedBox(height: 10,),
