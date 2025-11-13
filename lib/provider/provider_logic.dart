@@ -17,7 +17,7 @@ class ProviderLogic extends ChangeNotifier {
   final List<Product> cartList = [];
 
   void addToList(Product item) {
-    if(!item.added) {
+    if (!item.added) {
       item.quantity++;
       item.added = true;
       cartList.add(item);
@@ -26,24 +26,32 @@ class ProviderLogic extends ChangeNotifier {
   }
 
   void removefromList(Product item) {
-    if(item.added) {
+    if (item.added) {
       item.quantity = 0;
       item.added = false;
       cartList.remove(item);
     }
     notifyListeners();
   }
+
   void increment(Product item) {
     item.quantity++;
     notifyListeners();
   }
-  void decrement(Product item) {
-    if(item.quantity>1) {
-      item.quantity--;
-    }
-    else
-      removefromList(item);
 
+  void decrement(Product item) {
+    if (item.quantity > 1) {
+      item.quantity--;
+    } else
+      removefromList(item);
     notifyListeners();
+  }
+
+  double calculateTotal() {
+    double total = 0;
+    for (Product item in cartList) {
+      total += item.price * item.quantity;
+    }
+    return total;
   }
 }
